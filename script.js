@@ -40,6 +40,22 @@ navLinks.querySelectorAll("a").forEach(link => {
   });
 });
 
+const music = document.getElementById("bgMusic");
+
+async function startMusic() {
+    try {
+        await music.play();
+
+        document.removeEventListener("click", startMusic);
+        document.removeEventListener("touchstart", startMusic);
+    } catch (error) {
+        console.error("Music playback failed:", error);
+    }
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+
 // Demo RSVP: no database, no server, and no data is stored.
 // document.getElementById("rsvp-form").addEventListener("submit", event => {
 //   event.preventDefault();
