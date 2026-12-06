@@ -1,0 +1,108 @@
+* { box-sizing: border-box; }
+:root {
+  --cream: #f8f3ee; --paper: #fffdf9; --ink: #39332e; --muted: #81776d;
+  --sage: #78816d; --sage-dark: #626d59; --line: #e8ded4;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; font-weight: 300; }
+a { color: inherit; text-decoration: none; }
+.hero {
+  min-height: 760px; height: 100vh; max-height: 1000px; position: relative; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(28,31,25,.28), rgba(28,31,25,.42)), url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85") center 48%/cover;
+  color: white; text-align: center;
+}
+.nav { position: absolute; top: 0; left: 0; right: 0; height: 88px; padding: 0 8%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.25); }
+.brand { font: 500 27px "Cormorant Garamond", serif; letter-spacing: 2px; }
+.brand span { font-family: "Great Vibes", cursive; font-size: 23px; }
+.nav-links { display: flex; gap: 34px; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; }
+.nav-links a { transition: opacity .2s; } .nav-links a:hover { opacity: .65; }
+.menu-toggle { display: none; color: white; background: none; border: 0; font-size: 25px; }
+.hero-content { padding: 100px 20px 60px; }
+.eyebrow { font-size: 10px; letter-spacing: 3px; font-weight: 500; color: var(--sage-dark); }
+.eyebrow.light { color: #e3ded3; }
+.hero .eyebrow { color: #f0e9df; }
+.hero h1 { font: 400 clamp(68px, 10vw, 130px)/1 "Great Vibes", cursive; margin: 22px 0 16px; text-shadow: 0 2px 20px #0003; }
+.hero h1 span { font: 400 .55em "Cormorant Garamond", serif; }
+.hero-subtitle { font: italic 19px "Cormorant Garamond", serif; letter-spacing: .5px; }
+.hero-rule { width: 55px; height: 1px; background: #e8d9c8; margin: 30px auto; }
+.hero-date { font-size: 10px; letter-spacing: 2.3px; }
+.hero-date span { padding: 0 9px; }
+.outline-button { display: inline-block; border: 1px solid rgba(255,255,255,.8); padding: 15px 27px; margin-top: 28px; font-size: 9px; letter-spacing: 2px; transition: .25s; }
+.outline-button:hover { background: white; color: var(--ink); }
+.hero-bottom { position: absolute; bottom: 25px; font-size: 8px; letter-spacing: 2px; color: #eee8df; }
+.hero-bottom span { display: block; font-size: 17px; margin-top: 8px; }
+.section { padding: 105px 8%; }
+.intro { text-align: center; max-width: 850px; margin: auto; padding-top: 115px; padding-bottom: 100px; }
+h2 { font: 400 clamp(38px, 5vw, 58px)/1.1 "Cormorant Garamond", serif; margin: 17px 0; }
+.intro-copy { max-width: 520px; margin: 22px auto; color: var(--muted); font: italic 18px/1.7 "Cormorant Garamond", serif; }
+.flourish { color: #a4a88f; font: 48px "Cormorant Garamond", serif; margin-top: 20px; }
+.countdown-section { background: linear-gradient(rgba(54,62,48,.78), rgba(54,62,48,.78)), url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=80") center/cover; color: white; text-align: center; padding: 85px 20px; }
+.countdown-section h2 { font-size: clamp(35px, 5vw, 52px); }
+.countdown { display: flex; justify-content: center; align-items: center; gap: clamp(15px, 4vw, 45px); margin: 38px 0 20px; }
+.countdown div { display: flex; flex-direction: column; min-width: 65px; }
+.countdown strong { font: 400 clamp(35px, 6vw, 55px) "Cormorant Garamond", serif; }
+.countdown span { font-size: 8px; letter-spacing: 2px; margin-top: 8px; color: #e0dfd5; }
+.countdown i { font-style: normal; font: 30px "Cormorant Garamond", serif; color: #c5c9b9; margin-top: -18px; }
+.countdown-note { font: italic 16px "Cormorant Garamond", serif; color: #e4e1d9; }
+.section-heading { text-align: center; margin-bottom: 55px; }
+.story-grid { max-width: 1050px; margin: auto; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 8%; }
+.story-image { min-height: 510px; background: url("https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=85") center/cover; }
+.story-text { padding: 30px 0; }
+.script { font: 35px "Great Vibes", cursive; color: var(--sage); }
+.story-text h3 { font: 400 37px/1.15 "Cormorant Garamond", serif; margin: 12px 0 20px; }
+.story-text p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+.signature { display: inline-block; margin-top: 15px; font: 32px "Great Vibes", cursive; color: var(--sage-dark); }
+.details { background: var(--cream); }
+.section-lead { font: italic 18px "Cormorant Garamond", serif; color: var(--muted); }
+.event-cards { max-width: 850px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.event-card { text-align: center; background: var(--paper); padding: 42px 25px; border: 1px solid var(--line); }
+.event-icon { font-size: 29px; color: var(--sage); margin-bottom: 17px; }
+.event-card h3 { font: 400 30px "Cormorant Garamond", serif; margin: 13px 0; }
+.event-card p { font-size: 12px; color: var(--muted); line-height: 1.8; }
+.event-card .eyebrow { font-size: 9px; }
+.event-card .muted { margin: 20px 0; }
+.text-link { display: inline-block; color: var(--sage-dark); font-size: 9px; letter-spacing: 1.5px; border-bottom: 1px solid #aab09e; padding-bottom: 5px; }
+.dress-code { text-align: center; margin-top: 38px; color: var(--muted); font-size: 9px; letter-spacing: 2px; }
+.dress-code span { color: var(--sage); margin-right: 10px; }
+.dress-code strong { display: block; margin-top: 10px; font: italic 18px "Cormorant Garamond", serif; letter-spacing: .3px; color: var(--ink); }
+.gallery-grid { max-width: 1050px; margin: auto; display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 16px; align-items: center; }
+.gallery-photo { min-height: 340px; background-position: center; background-size: cover; }
+.photo-a { background-image: url("https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=700&q=80"); }
+.photo-b { min-height: 410px; background-image: url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85"); }
+.photo-c { background-image: url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80"); }
+/* .rsvp { background: linear-gradient(rgba(54,62,48,.78), rgba(54,62,48,.83)), url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=80") center/cover; }
+.rsvp-panel { max-width: 560px; margin: auto; text-align: center; color: white; }
+.rsvp-panel h2 { font-size: 55px; }
+.rsvp-copy { font: italic 17px "Cormorant Garamond", serif; color: #e4e1d9; margin-bottom: 35px; }
+#rsvp-form { text-align: left; display: grid; gap: 10px; }
+#rsvp-form label { font-size: 10px; letter-spacing: 1px; margin-top: 8px; color: #f1eee8; }
+#rsvp-form label span { opacity: .7; text-transform: none; letter-spacing: 0; }
+#rsvp-form input, #rsvp-form select, #rsvp-form textarea { width: 100%; padding: 13px 14px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.95); border-radius: 0; color: var(--ink); font: 12px "DM Sans", sans-serif; outline: none; }
+#rsvp-form input:focus, #rsvp-form select:focus, #rsvp-form textarea:focus { border-color: #c9d0bb; box-shadow: 0 0 0 2px #c9d0bb55; } */
+.solid-button { margin-top: 13px; padding: 16px; border: 1px solid white; background: var(--paper); color: var(--ink); font-size: 9px; letter-spacing: 2px; cursor: pointer; transition: .2s; }
+.solid-button:hover { background: transparent; color: white; }
+.form-note { text-align: center; font-size: 9px; color: #d9d8cf; line-height: 1.6; }
+.form-result { text-align: center; color: white; font: italic 18px "Cormorant Garamond", serif; min-height: 20px; }
+.closing { text-align: center; padding-top: 85px; padding-bottom: 90px; }
+.closing h2 { font-size: clamp(38px, 5vw, 56px); }
+.closing p:last-child { font: 33px "Great Vibes", cursive; color: var(--sage-dark); }
+footer { background: #353d30; color: #e5e2d9; text-align: center; padding: 24px; font-size: 8px; letter-spacing: 2px; }
+footer span { color: #c5b6a6; padding: 0 7px; }
+@media (max-width: 700px) {
+  .hero { min-height: 690px; height: 92vh; }
+  .nav { height: 72px; padding: 0 6%; }
+  .menu-toggle { display: block; }
+  .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; background: rgba(49,55,44,.96); padding: 22px; flex-direction: column; gap: 20px; }
+  .nav-links.open { display: flex; }
+  .section { padding: 75px 7%; }
+  .intro { padding-top: 85px; }
+  .story-grid { grid-template-columns: 1fr; gap: 25px; }
+  .story-image { min-height: 390px; }
+  .event-cards { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gallery-photo { min-height: 230px; }
+  .photo-b { min-height: 280px; grid-column: span 2; grid-row: 1; }
+  .countdown { gap: 10px; }
+  .countdown div { min-width: 52px; }
+  .countdown i { font-size: 22px; }
+}
