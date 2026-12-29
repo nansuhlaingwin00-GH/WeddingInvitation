@@ -40,34 +40,27 @@ navLinks.querySelectorAll("a").forEach(link => {
   });
 });
 
-const music = document.getElementById("bgMusic");
 
-async function startMusic() {
-    try {
-        await music.play();
+const audio = document.getElementById('bgMusic');
+const params = new URLSearchParams(window.location.search);
 
-        document.removeEventListener("click", startMusic);
-        document.removeEventListener("touchstart", startMusic);
-    } catch (error) {
-        console.error("Music playback failed:", error);
-    }
+if (params.get('play') === 'true') {
+  audio.play()
 }
 
-document.addEventListener("click", startMusic);
-document.addEventListener("touchstart", startMusic);
+// const music = document.getElementById("bgMusic");
 
-// Demo RSVP: no database, no server, and no data is stored.
-// document.getElementById("rsvp-form").addEventListener("submit", event => {
-//   event.preventDefault();
-//   const name = document.getElementById("guest-name").value.trim();
-//   const attendance = document.getElementById("attendance").value;
-//   const guests = document.getElementById("guests").value;
-//   const result = document.getElementById("form-result");
+// async function startMusic() {
+//     try {
+//         await music.play();
 
-//   if (!name || !attendance) return;
+//         document.removeEventListener("click", startMusic);
+//         document.removeEventListener("touchstart", startMusic);
+//     } catch (error) {
+//         console.error("Music playback failed:", error);
+//     }
+// }
 
-//   result.textContent = attendance === "Happily accepts"
-//     ? `Thank you, ${name}! We look forward to celebrating with you (${guests} guest${guests === "1" ? "" : "s"}).`
-//     : `Thank you for letting us know, ${name}. You will be missed!`;
-//   event.target.reset();
-// });
+// document.addEventListener("click", startMusic);
+// document.addEventListener("touchstart", startMusic);
+
