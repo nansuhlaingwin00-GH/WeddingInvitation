@@ -41,23 +41,105 @@
     </script>
 
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
         /* Smooth custom transitions and botanical aesthetics */
         html {
             scroll-behavior: smooth;
         }
         body {
-            background-color: #FAF6F0;
-            color: #4A2E23;
-            background-image: radial-gradient(#E6DAC8 0.5px, transparent 0.5px);
-            background-size: 24px 24px;
             min-height: 100vh;
-            display: grid;
-            place-items: center;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.35)
+                ),
+                url("image/home-couple-bg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: "Cormorant Garamond", serif;
+            color: #ffffff;
             padding: 20px;
         }
 
+        main {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .couple-names {
+            font-family: "Great Vibes", cursive;
+            font-size: clamp(2.1rem, 8vw, 3rem);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-bottom: -18px; /* Overlaps gently near the top of the envelope */
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .envelope-link {
+            display: inline-block;
+            width: 100%;
+            max-width: 420px;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .envelope-link:hover,
+        .envelope-link:active {
+            transform: scale(1.03);
+        }
+
+        .envelope-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+        }
+
+        .tap-text {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-style: italic;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.65;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .envelope-link {
+                max-width: 600px; /* Tablet & PC */
+            }
+        }
+        
         /* Subtle wax seal pulse animation to invite interaction */
-        @keyframes sealPulse {
+        /* @keyframes sealPulse {
             0%, 100% {
                 transform: translate(-50%, -50%) scale(1);
                 box-shadow: 0 0 0 0 rgba(74, 46, 35, 0.45);
@@ -66,9 +148,9 @@
                 transform: translate(-50%, -50%) scale(1.06);
                 box-shadow: 0 0 0 18px rgba(74, 46, 35, 0);
             }
-        }
+        } */
 
-        .wax-seal-hotspot {
+        /* .wax-seal-hotspot {
             position: absolute;
             top: 52.5%;
             left: 49%;
@@ -87,57 +169,37 @@
             transform: translate(-50%, -50%) scale(1.08);
             box-shadow: 0 0 24px rgba(74, 46, 35, 0.35);
             background-color: rgba(255, 255, 255, 0.08);
-        }
+        } */
 
-        /* Invitation reveal animation */
-        .reveal-hidden {
-            opacity: 0;
-            transform: translateY(32px);
-            max-height: 0;
-            overflow: hidden;
-            pointer-events: none;
-            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-                        max-height 1.2s ease;
-        }
-
-        .reveal-visible {
-            opacity: 1;
-            transform: translateY(0);
-            max-height: 4000px;
-            pointer-events: auto;
-        }
-
-        /* Envelope gentle lift when opened */
-        .envelope-opened {
-            transform: scale(0.96);
-            filter: brightness(0.98);
-        }
-
-        /* Deckle edge card shadow */
-        .invitation-card {
-            box-shadow:
-                0 20px 50px -12px rgba(74, 46, 35, 0.14),
-                0 4px 16px -2px rgba(74, 46, 35, 0.06);
-        }
+        
     </style>
 </head>
 <body class="font-serif antialiased selection:bg-sage-light selection:text-espresso-dark">
 
     <!-- Hero Section: Interactive Straightened Wedding Envelope -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
-        <section id="envelope-section" class="flex flex-col items-center justify-center transition-all duration-700">
-            <!-- Envelope Container -->
+        <h1 class="couple-names">Eh &amp; Hla</h1>
+
+        <a href="detail.html?play=true" class="envelope-link" aria-label="Tap to open wedding invitation">
+            <img
+                src="image/envelope.png"
+                alt="White lace wedding envelope with pearl clasp and pink orchids"
+                class="envelope-img"
+            />
+            <p class="tap-text">Tap to Open</p>
+        </a>
+        
+        <!-- <section id="envelope-section" class="flex flex-col items-center justify-center transition-all duration-700">
+
             <div id="envelope-frame" class="relative w-full max-w-3xl rounded-xl overflow-hidden shadow-2xl border border-beige/80 bg-parchment transition-all duration-700">
-                <!-- Provided Straightened Envelope Image -->
+
                 <img
-                    src="image/envelop.jpeg"
+                    src="image/envelope.jpeg"
                     alt="Cream deckle-edge wedding envelope with A & E brown wax seal"
                     class="w-full h-auto block select-none"
                     onerror="this.onerror=null; this.src='https://placehold.co/1200x675/F3ECE1/4A2E23?text=Alice+%26+Ethan+Wedding+Envelope';"
                 >
 
-                <!-- Interactive Wax Seal Hotspot -->
                 <a href="detail.html?play=true" id="seal-button" 
                     class="wax-seal-hotspot focus:outline-none focus:ring-2 focus:ring-espresso" 
                     aria-label="Open wedding invitation details">
@@ -145,7 +207,7 @@
                 
             </div>
 
-        </section>
+        </section> -->
         
     </main> 
     
