@@ -24,7 +24,7 @@ a { color: inherit; text-decoration: none; }
 .hero h1 { font: 400 clamp(68px, 10vw, 130px)/1 "Great Vibes", cursive; margin: 22px 0 16px; text-shadow: 0 2px 20px #0003; }
 .hero h1 span { font: 400 .55em "Cormorant Garamond", serif; }
 .hero-subtitle { font: italic 19px "Cormorant Garamond", serif; letter-spacing: .5px; }
-.hero-rule { width: 55px; height: 1px; background: #e8d9c8; margin: 30px auto; }
+.hero-rule { width: 55px; height: 1px; background: #e8d9c8; margin: 16px auto; }
 .hero-date { font-size: 10px; letter-spacing: 2.3px; }
 .hero-date span { padding: 0 9px; }
 .outline-button { display: inline-block; border: 1px solid rgba(255,255,255,.8); padding: 15px 27px; margin-top: 28px; font-size: 9px; letter-spacing: 2px; transition: .25s; }

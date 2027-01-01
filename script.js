@@ -42,28 +42,43 @@ navLinks.querySelectorAll("a").forEach(link => {
 
 
 const audio = document.getElementById('bgMusic');
-const params = new URLSearchParams(window.location.search);
+// const params = new URLSearchParams(window.location.search);
 
-if (params.get('play') === 'true') {
-  audio.play()
-} else {
-  audio.pause();
-  audio.currentTime = 0;
-}
-
-// const music = document.getElementById("bgMusic");
-
-// async function startMusic() {
-//     try {
-//         await music.play();
-
-//         document.removeEventListener("click", startMusic);
-//         document.removeEventListener("touchstart", startMusic);
-//     } catch (error) {
-//         console.error("Music playback failed:", error);
-//     }
+// if (params.get('play') === 'true') {
+//   audio.play()
+// } else {
+//   audio.pause();
+//   audio.currentTime = 0;
 // }
 
-// document.addEventListener("click", startMusic);
-// document.addEventListener("touchstart", startMusic);
+const url = new URL(window.location.href);
+const shouldPlay = url.searchParams.get("play") === "true";
+
+// Default to play=false unless explicitly requested on this load
+if (shouldPlay) {
+  audio.play().catch(() => {});
+} else {
+  audio.pause();
+  url.searchParams.set("play", "false");
+  history.replaceState(null, "", url.toString());
+}
+
+function resetInvitationState() {
+  audio.pause();
+  audio.currentTime = 0;
+
+  // Clear app state
+  sessionStorage.clear();
+  localStorage.removeItem("invitation_playing");
+  localStorage.removeItem("invitation_rsvp");
+
+  // Best-effort URL update (may not persist if the tab is restored)
+  try {
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.set("play", "false");
+    history.replaceState(null, "", currentUrl.toString());
+  } catch (_) {}
+}
+
+window.addEventListener("pagehide", resetInvitationState);
 
