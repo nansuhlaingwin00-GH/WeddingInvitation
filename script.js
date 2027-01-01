@@ -1,5 +1,5 @@
 // Change this date to your own wedding date. Format: YYYY-MM-DDTHH:MM:SS
-const weddingDate = new Date("2027-06-20T16:00:00");
+const weddingDate = new Date("2027-02-16T07:00:00");
 
 function updateCountdown() {
   const now = new Date();
@@ -46,6 +46,9 @@ const params = new URLSearchParams(window.location.search);
 
 if (params.get('play') === 'true') {
   audio.play()
+} else {
+  audio.pause();
+  audio.currentTime = 0;
 }
 
 // const music = document.getElementById("bgMusic");

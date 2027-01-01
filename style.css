@@ -32,10 +32,10 @@ a { color: inherit; text-decoration: none; }
 .hero-bottom { position: absolute; bottom: 25px; font-size: 8px; letter-spacing: 2px; color: #eee8df; }
 .hero-bottom span { display: block; font-size: 17px; margin-top: 8px; }
 .section { padding: 105px 8%; }
-.intro { text-align: center; max-width: 850px; margin: auto; padding-top: 115px; padding-bottom: 100px; }
+.intro { text-align: center; margin: auto; padding-top: 115px; padding-bottom: 100px; }
 h2 { font: 400 clamp(38px, 5vw, 58px)/1.1 "Cormorant Garamond", serif; margin: 17px 0; }
 .intro-copy { max-width: 520px; margin: 22px auto; color: var(--muted); font: italic 18px/1.7 "Cormorant Garamond", serif; }
-.flourish { color: #a4a88f; font: 48px "Cormorant Garamond", serif; margin-top: 20px; }
+.flourish { color: #a4a88f; font: 48px "Cormorant Garamond", serif; margin: 20px; }
 .countdown-section { background: linear-gradient(rgba(54,62,48,.78), rgba(54,62,48,.78)), url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=80") center/cover; color: white; text-align: center; padding: 85px 20px; }
 .countdown-section h2 { font-size: clamp(35px, 5vw, 52px); }
 .countdown { display: flex; justify-content: center; align-items: center; gap: clamp(15px, 4vw, 45px); margin: 38px 0 20px; }
@@ -83,11 +83,23 @@ h2 { font: 400 clamp(38px, 5vw, 58px)/1.1 "Cormorant Garamond", serif; margin: 1
 .solid-button:hover { background: transparent; color: white; }
 .form-note { text-align: center; font-size: 9px; color: #d9d8cf; line-height: 1.6; }
 .form-result { text-align: center; color: white; font: italic 18px "Cormorant Garamond", serif; min-height: 20px; }
-.closing { text-align: center; padding-top: 85px; padding-bottom: 90px; }
+.closing { text-align: center; padding-top: 0px; padding-bottom: 90px; }
 .closing h2 { font-size: clamp(38px, 5vw, 56px); }
 .closing p:last-child { font: 33px "Great Vibes", cursive; color: var(--sage-dark); }
 footer { background: #353d30; color: #e5e2d9; text-align: center; padding: 24px; font-size: 8px; letter-spacing: 2px; }
 footer span { color: #c5b6a6; padding: 0 7px; }
+
+.status-color {
+  color: #a4a88f;
+}
+.img-groom {
+  min-height: 510px;
+  background: url(image/groom.jpg) center / cover;
+}
+.img-bride {
+  min-height: 510px;
+  background: url(image/bride.jpg) center / cover;
+}
 @media (max-width: 700px) {
   .hero { min-height: 690px; height: 92vh; bottom: 83px; top: 0px}
   .hero-content { top: -46px;}
@@ -95,8 +107,8 @@ footer span { color: #c5b6a6; padding: 0 7px; }
   .menu-toggle { display: block; }
   .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; background: rgba(49,55,44,.96); padding: 22px; flex-direction: column; gap: 20px; }
   .nav-links.open { display: flex; }
-  .section { padding: 75px 7%; }
-  .intro { padding-top: 85px; }
+  .section { padding: 45px 7%; }
+  /* .intro { padding-top: 45px; } */
   .story-grid { grid-template-columns: 1fr; gap: 25px; }
   .story-image { min-height: 390px; }
   .event-cards { grid-template-columns: 1fr; }
@@ -106,4 +118,5 @@ footer span { color: #c5b6a6; padding: 0 7px; }
   .countdown { gap: 10px; }
   .countdown div { min-width: 52px; }
   .countdown i { font-size: 22px; }
+  .closing { padding: 0; }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alice &amp; Ethan — Wedding Invitation</title>
+    <title>Eh &amp; Hla — Wedding Invitation</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cormorant Garamond, Great Vibes, and Montserrat -->
@@ -59,8 +59,8 @@
             align-items: center;
             background-image: linear-gradient(
                 to bottom,
-                rgba(0, 0, 0, 0.15),
-                rgba(0, 0, 0, 0.35)
+                rgba(28,31,25,.28),
+                rgba(28,31,25,.42)
                 ),
                 url("image/home-couple-bg.jpg");
             background-size: cover;
@@ -78,6 +78,8 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
+            top: 35px;
+            position: relative;
         }
 
         .couple-names {
@@ -177,7 +179,7 @@
 <body class="font-serif antialiased selection:bg-sage-light selection:text-espresso-dark">
 
     <!-- Hero Section: Interactive Straightened Wedding Envelope -->
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+    <main class="max-w-5xl mx-auto sm:px-6">
         <h1 class="couple-names">Eh &amp; Hla</h1>
 
         <a href="detail.html?play=true" class="envelope-link" aria-label="Tap to open wedding invitation">
@@ -188,26 +190,6 @@
             />
             <p class="tap-text">Tap to Open</p>
         </a>
-        
-        <!-- <section id="envelope-section" class="flex flex-col items-center justify-center transition-all duration-700">
-
-            <div id="envelope-frame" class="relative w-full max-w-3xl rounded-xl overflow-hidden shadow-2xl border border-beige/80 bg-parchment transition-all duration-700">
-
-                <img
-                    src="image/envelope.jpeg"
-                    alt="Cream deckle-edge wedding envelope with A & E brown wax seal"
-                    class="w-full h-auto block select-none"
-                    onerror="this.onerror=null; this.src='https://placehold.co/1200x675/F3ECE1/4A2E23?text=Alice+%26+Ethan+Wedding+Envelope';"
-                >
-
-                <a href="detail.html?play=true" id="seal-button" 
-                    class="wax-seal-hotspot focus:outline-none focus:ring-2 focus:ring-espresso" 
-                    aria-label="Open wedding invitation details">
-                </a>
-                
-            </div>
-
-        </section> -->
         
     </main> 
     
