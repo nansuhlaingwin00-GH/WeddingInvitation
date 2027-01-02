@@ -108,12 +108,12 @@
             transform: scale(1.03);
         }
 
-        .envelope-img {
+        /* .envelope-img {
             width: 100%;
             height: auto;
             display: block;
             filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
-        }
+        } */
 
         .tap-text {
             margin-top: 8px;
@@ -138,50 +138,131 @@
             .envelope-link {
                 max-width: 600px; /* Tablet & PC */
             }
+            .envelope-stage {
+                width: min(100%, 600px);
+            }
         }
-        
-        /* Subtle wax seal pulse animation to invite interaction */
-        /* @keyframes sealPulse {
-            0%, 100% {
-                transform: translate(-50%, -50%) scale(1);
-                box-shadow: 0 0 0 0 rgba(74, 46, 35, 0.45);
-            }
-            50% {
-                transform: translate(-50%, -50%) scale(1.06);
-                box-shadow: 0 0 0 18px rgba(74, 46, 35, 0);
-            }
-        } */
 
-        /* .wax-seal-hotspot {
-            position: absolute;
-            top: 52.5%;
-            left: 49%;
-            width: 11%;
-            padding-bottom: 11%;
-            border-radius: 9999px;
-            transform: translate(-50%, -50%);
+        /* Envelope */
+        .envelope-stage {
+            position: relative;
+            width: min(100%, 420px);
+            margin: 0 auto;
             cursor: pointer;
-            transition: all 0.4s ease;
-            animation: sealPulse 2.8s infinite;
-            z-index: 20;
+            padding-top: 120px; /* Room for the open flap & sliding card */
         }
 
-        .wax-seal-hotspot:hover {
-            animation: none;
-            transform: translate(-50%, -50%) scale(1.08);
-            box-shadow: 0 0 24px rgba(74, 46, 35, 0.35);
-            background-color: rgba(255, 255, 255, 0.08);
-        } */
+        .envelope-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+            transition: opacity 0.35s ease, transform 0.45s ease;
+        }
 
-        
+        /* Closed envelope sits on top initially */
+        .envelope-closed {
+            position: relative;
+            z-index: 2;
+            opacity: 1;
+        }
+
+        /* Open envelope is stacked right behind, aligned at the bottom */
+        .envelope-open {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Letter card starts hidden inside the envelope */
+        .letter-card {
+            position: absolute;
+            left: 50%;
+            bottom: 12%;
+            z-index: 2;
+            width: 72%;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fffdf9;
+            color: #4a3f35;
+            border: 1px solid #e6ddd0;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transform: translate(-50%, 10%) scale(0.92);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+                opacity 0.35s ease 0.25s;
+        }
+
+        .letter-eyebrow {
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            opacity: 0.75;
+        }
+
+        .letter-monogram {
+            /* font-size: clamp(2.2rem, 8vw, 3.6rem); */
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .tap-text {
+            position: relative;
+            z-index: 4;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-style: italic;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+            transition: opacity 0.25s ease;
+        }
+
+        /* When clicked: swap to open envelope, then slide the card up */
+        .envelope-stage.is-opening .envelope-closed {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-stage.is-opening .envelope-open {
+            opacity: 1;
+        }
+
+        .envelope-stage.is-opening .letter-card {
+            opacity: 1;
+            z-index: 3;
+            transform: translate(-50%, -62%) scale(1);
+        }
+
+        .envelope-stage.is-opening .tap-text {
+            opacity: 0;
+        }
+
+        body.is-leaving {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+           
     </style>
 </head>
 <body class="font-serif antialiased selection:bg-sage-light selection:text-espresso-dark">
 
     <!-- Hero Section: Interactive Straightened Wedding Envelope -->
     <main class="max-w-5xl mx-auto sm:px-6">
-        <h1 class="couple-names">Eh &amp; Hla</h1>
-
+        <!-- <h1 class="couple-names">Eh &amp; Hla</h1>
+        
         <a href="detail.html?play=true" class="envelope-link" aria-label="Tap to open wedding invitation">
             <img
                 src="image/envelope.png"
@@ -189,9 +270,67 @@
                 class="envelope-img"
             />
             <p class="tap-text">Tap to Open</p>
-        </a>
+        </a> -->
+
+        <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" aria-label="Open wedding invitation">
+            <!-- Closed envelope (shown first) -->
+            <img
+                src="image/envelope.png"
+                alt="Closed white lace wedding envelope"
+                class="envelope-img envelope-closed"
+            />
+
+            <!-- Open envelope (fades in on click) -->
+            <img
+                src="image/envelope-open.png"
+                alt="Open white lace wedding envelope"
+                class="envelope-img envelope-open"
+            />
+
+            <!-- Letter card that slides up out of the open envelope -->
+            <div class="letter-card">
+                <p class="letter-eyebrow">You are invited</p>
+                <h2 class="letter-monogram">Saw Ehler Bwe</h2>
+                <p>&amp;</p>
+                <h2 class="letter-monogram">Nan Hla Aye Kyi</h2>
+            </div>
+
+            <p class="tap-text">Tap to Open</p>
+        </div>
         
     </main> 
+
+    <script>
+        const envelopeStage = document.getElementById("envelopeStage");
+        let isOpening = false;
+
+        function openInvitation() {
+            if (!envelopeStage || isOpening) return;
+            isOpening = true;
+
+            envelopeStage.classList.add("is-opening");
+
+            // Fade out gently after the card rises
+            setTimeout(() => {
+                document.body.classList.add("is-leaving");
+            }, 1800);
+
+            // Redirect to detail.html with music flag
+            setTimeout(() => {
+                window.location.href = "detail.html?play=true";
+            }, 2000);
+        }
+
+        if (envelopeStage) {
+            envelopeStage.addEventListener("click", openInvitation);
+            envelopeStage.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openInvitation();
+                }
+            });
+        }
+    </script>
     
 </body>
 </html>
