@@ -106,7 +106,7 @@ footer span { color: #c5b6a6; padding: 0 7px; }
   .nav { height: 72px; padding: 0 6%; }
   .menu-toggle { display: block; }
   .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; background: rgba(49,55,44,.96); padding: 22px; flex-direction: column; gap: 20px; }
-  .nav-links.open { display: flex; }
+  .nav-links.open { display: flex; z-index: 1;}
   .section { padding: 45px 7%; }
   /* .intro { padding-top: 45px; } */
   .story-grid { grid-template-columns: 1fr; gap: 25px; }
